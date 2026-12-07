@@ -1,0 +1,8 @@
+{
+  "appId": "com.detectormetales.app",
+  "appName": "Detector de metales",
+  "webDir": "dist",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto"
+  }
+}

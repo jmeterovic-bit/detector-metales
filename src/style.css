@@ -1,0 +1,88 @@
+:root {
+  --fondo: #15131f;
+  --caja: #221f31;
+  --texto: #f1eff8;
+  --suave: #a29fb5;
+  --nada: #4b9e7a;
+  --algo: #f5c451;
+  --cerca: #f08a3c;
+  --muy: #e5484d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--fondo); color: var(--texto); }
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+#app {
+  max-width: 480px; margin: 0 auto; min-height: 100%;
+  padding: calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 16px);
+  display: flex; flex-direction: column; gap: 14px;
+}
+header { display: flex; align-items: center; justify-content: space-between; }
+h1 { font-size: 1.25rem; margin: 0; letter-spacing: .02em; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+.redondo { width: 40px; height: 40px; border-radius: 50%; background: var(--caja); font-weight: 700; font-size: 1.1rem; }
+
+#medidor {
+  --color: var(--nada);
+  background: var(--caja); border-radius: 22px; padding: 14px 12px 16px; text-align: center;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color) 40%, transparent), 0 0 40px -10px var(--color);
+  transition: box-shadow .2s;
+}
+#medidor[data-estado='algo'] { --color: var(--algo); }
+#medidor[data-estado='cerca'] { --color: var(--cerca); }
+#medidor[data-estado='muy-cerca'] { --color: var(--muy); }
+#medidor svg { width: 100%; display: block; }
+#pista { fill: none; stroke: #3a3650; stroke-width: 16; stroke-linecap: round; }
+#relleno { fill: none; stroke: var(--color); stroke-width: 16; stroke-linecap: round; }
+#marca-umbral { stroke: var(--texto); stroke-width: 2; stroke-dasharray: 3 2; }
+#marca-max { stroke: var(--muy); stroke-width: 3; }
+#aguja { stroke: var(--texto); stroke-width: 4; stroke-linecap: round; }
+.eje { fill: var(--texto); }
+.lectura { font-size: 3.4rem; font-weight: 800; line-height: 1; margin-top: -8px; font-variant-numeric: tabular-nums; }
+.lectura small { font-size: 1.1rem; color: var(--suave); font-weight: 600; }
+#estado { font-size: 1.25rem; font-weight: 700; color: var(--color); margin-top: 6px; min-height: 1.5em; }
+#maximo { font-size: .85rem; color: var(--suave); margin-top: 4px; }
+
+#aviso { margin: 0; background: #4a2a12; color: #ffd8b0; border-radius: 12px; padding: 10px 12px; font-size: .92rem; }
+
+.principal {
+  background: var(--texto); color: var(--fondo); font-weight: 800; font-size: 1.1rem;
+  padding: 16px; border-radius: 16px;
+}
+.principal:active { transform: scale(.98); }
+
+.ajustes { background: var(--caja); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.fila { display: flex; flex-direction: column; gap: 6px; }
+.fila.botones { flex-direction: row; gap: 8px; }
+.fila span { display: flex; justify-content: space-between; }
+input[type='range'] { width: 100%; accent-color: var(--algo); height: 28px; }
+.chip { flex: 1; padding: 11px 8px; border-radius: 12px; background: #2f2b42; color: var(--suave); font-weight: 600; }
+.chip.activo { background: var(--algo); color: #241c05; }
+.nota { margin: 0; font-size: .82rem; color: var(--suave); line-height: 1.35; }
+footer { text-align: center; font-size: .75rem; color: var(--suave); margin-top: auto; }
+
+.hoja { position: fixed; inset: 0; background: #000a; display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+.hoja[hidden] { display: none; }
+.hoja-caja {
+  position: relative; background: var(--caja); width: 100%; max-width: 520px; max-height: 92vh; overflow: auto;
+  border-radius: 22px 22px 0 0; padding: 18px 18px calc(env(safe-area-inset-bottom) + 24px);
+  user-select: text; line-height: 1.45; font-size: .95rem;
+}
+.hoja h2 { margin: 0 0 10px; }
+.hoja h3 { margin: 16px 0 6px; font-size: 1rem; }
+.hoja ol, .hoja ul { padding-left: 20px; margin: 8px 0; }
+.hoja li { margin: 5px 0; }
+.hoja ul { list-style: none; padding-left: 0; }
+.cerrar { position: absolute; top: 12px; right: 12px; }
+.telefono-guia { display: flex; gap: 14px; align-items: center; }
+.telefono-guia svg { width: 82px; flex: none; }
+.telefono-guia p { margin: 0; }
+.cuerpo { fill: #2f2b42; stroke: var(--suave); stroke-width: 3; }
+.zona { fill: color-mix(in srgb, var(--muy) 35%, transparent); stroke: var(--muy); stroke-width: 2; stroke-dasharray: 5 3; }
+.camara { fill: #111; }
+.telefono-guia text { fill: var(--texto); font-size: 13px; font-weight: 700; }
+.flecha { fill: none; stroke: var(--algo); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
